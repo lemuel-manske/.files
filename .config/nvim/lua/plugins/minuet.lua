@@ -17,6 +17,7 @@ return {
 
   config = function()
     local context = require("lkmliz.ai.context")
+    local commit = require("lkmliz.ai.commit")
 
     require("minuet").setup({
       provider = "openai_compatible",
@@ -57,7 +58,13 @@ return {
 ]],
 
             developer_context = function()
-              return context.prompt(vim.api.nvim_get_current_buf())
+              local buf = vim.api.nvim_get_current_buf()
+
+              if vim.bo[buf].filetype == "gitcommit" then
+                return commit.prompt(buf)
+              end
+
+              return context.prompt(buf)
             end,
           },
         },
