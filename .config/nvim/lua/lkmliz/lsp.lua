@@ -80,6 +80,10 @@ vim.lsp.enable({
   "ts_ls",
 })
 
+if vim.fn.executable("uv") == 1 then
+  vim.lsp.enable("rope")
+end
+
 local logging = {}
 
 logging.open_lsp_log = function()
