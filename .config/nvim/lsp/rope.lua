@@ -23,12 +23,16 @@ return {
 
   filetypes = { "python" },
 
-  root_markers = {
-    "pyproject.toml",
-    "setup.py",
-    "setup.cfg",
-    ".git",
-  },
+  root_dir = function(bufnr, on_dir)
+    local root = vim.fs.root(bufnr, {
+      "pyrightconfig.json",
+      "pyproject.toml",
+      "uv.lock",
+      "requirements.txt",
+    })
+
+    on_dir(root or vim.fs.root(bufnr, ".git"))
+  end,
 
   workspace_required = true,
 
@@ -73,6 +77,7 @@ return {
           end
 
           vim.lsp.util.apply_workspace_edit(edit, client.offset_encoding)
+
           vim.notify("Module moved. Review and save updated imports.")
         end, ctx.bufnr)
       end)

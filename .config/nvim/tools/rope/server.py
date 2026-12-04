@@ -18,8 +18,10 @@ MOVE = "rope.moveModule"
 
 def uri_path(uri: str) -> Path:
     parsed = urlparse(uri)
+
     if parsed.scheme != "file" or parsed.netloc not in ("", "localhost"):
         raise ValueError("Rope requires local files")
+
     return Path(url2pathname(parsed.path)).resolve()
 
 
@@ -29,12 +31,15 @@ def move_module(root: Path, source: Path, destination: Path) -> types.WorkspaceE
 
     if not source.is_file() or source.suffix != ".py" or source.name == "__init__.py":
         raise ValueError("Select an existing Python module")
+
     if not destination.is_dir() or not (destination / "__init__.py").is_file():
         raise ValueError("Destination must be an existing Python package")
+
     if (destination / source.name).exists():
         raise ValueError("Destination module already exists")
 
     project = Project(str(root), ropefolder=None)
+
     try:
         mover = create_move(project, project.get_file(source_path))
         changes = mover.get_changes(project.get_folder(destination_path))
@@ -74,8 +79,10 @@ def move_module(root: Path, source: Path, destination: Path) -> types.WorkspaceE
 ))
 def code_actions(params: types.CodeActionParams):
     path = uri_path(params.text_document.uri)
+
     if path.suffix != ".py" or path.name == "__init__.py":
         return []
+
     if params.context.only and not any(
         "refactor.move" == kind or "refactor.move".startswith(kind + ".")
         for kind in params.context.only
