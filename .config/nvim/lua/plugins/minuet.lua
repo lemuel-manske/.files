@@ -18,6 +18,7 @@ return {
   config = function()
     local context = require("lkmliz.ai.context")
     local commit = require("lkmliz.ai.commit")
+    local prompt = require("lkmliz.ai.prompt")
 
     require("minuet").setup({
       provider = "openai_compatible",
@@ -47,15 +48,7 @@ return {
           stream = true,
 
           chat_input = {
-            template = [[
-{{{language}}}
-{{{tab}}}
-{{{developer_context}}}
-<contextBeforeCursor>
-{{{context_before_cursor}}}<cursorPosition>
-<contextAfterCursor>
-{{{context_after_cursor}}}
-]],
+            template = prompt.load("completion"),
 
             developer_context = function()
               local buf = vim.api.nvim_get_current_buf()
