@@ -20,11 +20,15 @@ return {
 
     require("minuet").setup({
       provider = "openai_compatible",
+
       request_timeout = 10,
+
       n_completions = 1,
+
       context_window = 4096,
-      throttle = 1500,
-      debounce = 600,
+
+      throttle = 1000,
+      debounce = 280,
 
       enable_predicates = {
         function()
@@ -37,7 +41,8 @@ return {
           name = "Copilot",
           api_key = "TERM",
           end_point = "http://localhost:4141/v1/chat/completions",
-          model = vim.env.NVIM_AI_MODEL or "gpt-4.1",
+          model = "gpt-4.1",
+
           stream = true,
 
           chat_input = {
