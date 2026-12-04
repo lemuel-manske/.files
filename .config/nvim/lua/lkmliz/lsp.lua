@@ -76,7 +76,7 @@ vim.diagnostic.config({
 vim.lsp.enable({
   "gopls",
   "lua_ls",
-  "pyright",
+  "basedpyright",
   "ts_ls",
 })
 

@@ -1,6 +1,6 @@
 return {
   cmd = {
-    "pyright-langserver",
+    "basedpyright-langserver",
     "--stdio",
   },
 
@@ -20,11 +20,13 @@ return {
   end,
 
   settings = {
-    python = {
+    python = {},
+    basedpyright = {
       analysis = {
         autoSearchPaths = true,
         useLibraryCodeForTypes = true,
         diagnosticMode = "openFilesOnly",
+        typeCheckingMode = "standard",
       },
     },
   },

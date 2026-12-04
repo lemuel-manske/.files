@@ -386,6 +386,26 @@ M.on_attach = function(_, bufnr)
 
   -- Rename symbol under cursor
   vim.keymap.set("n", "<leader>rn", function()
+    local rename_opts = {}
+    local rope = vim.lsp.get_clients({
+      bufnr = bufnr,
+      name = "rope",
+      method = "textDocument/rename",
+    })[1]
+
+    if rope then
+      rename_opts.name = "rope"
+
+      for _, buf in ipairs(vim.api.nvim_list_bufs()) do
+        local name = vim.api.nvim_buf_get_name(buf)
+
+        if vim.bo[buf].modified and vim.startswith(name, rope.root_dir .. "/") then
+          vim.notify("Save workspace buffers before renaming Python code", vim.log.levels.WARN)
+          return
+        end
+      end
+    end
+
     local ui_input = vim.ui.input
 
     vim.ui.input = function(input_opts, on_confirm)
@@ -396,7 +416,7 @@ M.on_attach = function(_, bufnr)
       vim.ui.input = ui_input
     end
 
-    vim.lsp.buf.rename()
+    vim.lsp.buf.rename(nil, rename_opts)
   end, {
     desc = "Rename Symbol",
     buffer = bufnr,

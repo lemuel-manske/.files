@@ -16,12 +16,15 @@ return {
     "mason-org/mason-lspconfig.nvim",
     dependencies = { "mason-org/mason.nvim" },
     opts = {
+      automatic_enable = {
+        exclude = { "pyright" },
+      },
       ensure_installed = {
         "gopls",
         "jdtls",
         "jsonls",
         "lua_ls",
-        "pyright",
+        "basedpyright",
         "ts_ls",
       },
     },
