@@ -1,6 +1,8 @@
 return {
   "github/copilot.vim",
 
+  enabled = vim.env.NVIM_AI_PROVIDER == "copilot",
+
   init = function()
     vim.g.copilot_enabled = true
 
