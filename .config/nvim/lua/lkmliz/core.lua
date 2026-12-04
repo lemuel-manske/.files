@@ -120,19 +120,19 @@ keymap.set("n", "<C-n>", ":bnext<CR>", { desc = "Go to next buffer", remap = fal
 keymap.set("n", "<C-p>", ":bprevious<CR>", { desc = "Return to previous buffer", remap = false })
 keymap.set("n", "<leader>cb", ":%bd|e#|bd#<CR>", { desc = "Close all buffers except current", remap = false })
 
--- Open file explorer in a new tab, focusing on the current file
-local function open_curr_file_on_explorer_in_new_tab()
+-- Open file explorer focused on the current file, in Ex mode (not a new tab)
+local function open_curr_file_on_explorer()
   local file_path = vim.fn.expand("%:p")
 
   if file_path == "" then
-    vim.cmd("tabnew | Ex")
+    vim.cmd("Ex")
     return
   end
 
   local dir = vim.fn.fnamemodify(file_path, ":h")
   local filename = vim.fn.fnamemodify(file_path, ":t")
 
-  vim.cmd("tabnew | Ex " .. vim.fn.fnameescape(dir))
+  vim.cmd("Ex " .. vim.fn.fnameescape(dir))
 
   vim.schedule(function()
     vim.cmd("normal! gg")
@@ -142,7 +142,7 @@ local function open_curr_file_on_explorer_in_new_tab()
   end)
 end
 
-keymap.set("n", "<leader>se", open_curr_file_on_explorer_in_new_tab, { desc = "Open file explorer" })
+keymap.set("n", "<leader>se", open_curr_file_on_explorer, { desc = "Open file explorer" })
 
 -- Reload Neovim configuration
 keymap.set("n", "<leader>rr", ":source ~/.config/nvim/init.lua<CR>", { desc = "Reload Neovim config" })
