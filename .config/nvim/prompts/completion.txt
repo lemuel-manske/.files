@@ -1,0 +1,7 @@
+{{{language}}}
+{{{tab}}}
+{{{developer_context}}}
+<contextBeforeCursor>
+{{{context_before_cursor}}}<cursorPosition>
+<contextAfterCursor>
+{{{context_after_cursor}}}
