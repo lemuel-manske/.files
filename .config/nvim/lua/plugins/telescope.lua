@@ -20,6 +20,7 @@ return {
 
         prompt_prefix = "   ",
         selection_caret = " ",
+
         path_display = { "smart" },
 
         sorting_strategy = "ascending",
@@ -82,14 +83,5 @@ return {
     keymap("n", "<leader>sF", builtin.find_files, { desc = "Find files" })
     keymap("n", "<leader>sg", grep_in_curr_dir, { desc = "Live grep in current directory" })
     keymap("n", "<leader>sG", builtin.live_grep, { desc = "Live grep on project" })
-
-    keymap("n", "<leader>sb", builtin.buffers, { desc = "Buffers" })
-    keymap("n", "<leader>sh", builtin.help_tags, { desc = "Help" })
-
-    keymap("n", "<leader>ld", builtin.lsp_definitions, { desc = "Go to definition" })
-    keymap("n", "<leader>lr", builtin.lsp_references, { desc = "References" })
-    keymap("n", "<leader>li", builtin.lsp_implementations, { desc = "Implementations" })
-    keymap("n", "<leader>lt", builtin.lsp_type_definitions, { desc = "Type definitions" })
-    keymap("n", "<leader>ls", builtin.lsp_document_symbols, { desc = "Document symbols" })
   end,
 }

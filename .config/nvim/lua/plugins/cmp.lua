@@ -31,10 +31,6 @@ return {
         }),
       })
 
-      local junit = require("plugins/ext/cmp/junit").new()
-
-      cmp.register_source("junit", junit)
-
       cmp.setup.filetype("java", {
         sources = cmp.config.sources({
           { name = "junit" },

@@ -25,7 +25,7 @@ vim.keymap.set("n", "<leader>de", lsp_utils.jdtls.open_repl, { desc = "Open REPL
 
 vim.keymap.set("n", "<leader>db", lsp_utils.jdtls.toggle_breakpoint, { desc = "Toggle breakpoint" })
 vim.keymap.set("n", "<leader>di", lsp_utils.jdtls.step_into, { desc = "Step Into" })
-vim.keymap.set("n", "<leader>di", lsp_utils.jdtls.step_over, { desc = "Step Over" })
+vim.keymap.set("n", "<leader>do", lsp_utils.jdtls.step_over, { desc = "Step Over" })
 
 vim.api.nvim_create_autocmd("FileType", {
   pattern = "python",

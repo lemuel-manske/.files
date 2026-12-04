@@ -1,6 +1,7 @@
 return {
   cmd = {
-    "typescript-language-server", "--stdio"
+    "typescript-language-server",
+    "--stdio",
   },
 
   filetypes = {
@@ -10,7 +11,7 @@ return {
     "typescriptreact",
   },
 
-  root_markers = { "tsconfig.json", "jsconfig.json", "package.json", ".git" },
+  root_markers = { ".git", "package.json" },
 
   single_file_support = true,
 

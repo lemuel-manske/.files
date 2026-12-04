@@ -9,11 +9,10 @@ return {
   },
 
   root_markers = {
-    "pyproject.toml",
     ".git",
-    "setup.py",
-    "setup.cfg",
+    "pyproject.toml",
     "requirements.txt",
+    "uv.lock",
   },
 
   single_file_support = true,

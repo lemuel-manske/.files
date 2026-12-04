@@ -3,7 +3,7 @@ return {
 
   filetypes = { "go", "gomod", "gowork", "gosum" },
 
-  root_markers = { "go.mod", "go.work", ".git" },
+  root_markers = { ".git", "go.mod", "go.work" },
 
   settings = {
     gopls = {

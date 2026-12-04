@@ -302,6 +302,7 @@ M.on_attach = function(_, bufnr)
     previewer = true,
   }
 
+  -- Go to Declaration
   vim.keymap.set("n", "<leader>gD", function()
     vim.lsp.buf.declaration({
       on_list = function(options)
@@ -324,6 +325,7 @@ M.on_attach = function(_, bufnr)
     buffer = bufnr,
   })
 
+  -- Go to Definition
   vim.keymap.set("n", "<leader>gd", function()
     vim.lsp.buf.definition({
       on_list = function(options)
@@ -346,6 +348,7 @@ M.on_attach = function(_, bufnr)
     buffer = bufnr,
   })
 
+  -- Go to Implementation (with Telescope)
   vim.keymap.set("n", "<leader>gi", function()
     telescope.lsp_implementations(opts)
   end, {
@@ -353,6 +356,7 @@ M.on_attach = function(_, bufnr)
     buffer = bufnr,
   })
 
+  -- Go to References (with Telescope)
   vim.keymap.set("n", "<leader>gr", function()
     telescope.lsp_references(opts)
   end, {
@@ -360,6 +364,7 @@ M.on_attach = function(_, bufnr)
     buffer = bufnr,
   })
 
+  -- Go to Type Definition (with Telescope)
   vim.keymap.set("n", "<leader>gt", function()
     telescope.lsp_type_definitions(opts)
   end, {
@@ -367,16 +372,19 @@ M.on_attach = function(_, bufnr)
     buffer = bufnr,
   })
 
+  -- Show hover documentation
   vim.keymap.set("n", "K", vim.lsp.buf.hover, {
     desc = "Hover Documentation",
     buffer = bufnr,
   })
 
+  -- Show signature help
   vim.keymap.set("n", "<leader>ca", vim.lsp.buf.code_action, {
     desc = "Code Action",
     buffer = bufnr,
   })
 
+  -- Rename symbol under cursor
   vim.keymap.set("n", "<leader>rn", function()
     local ui_input = vim.ui.input
 
@@ -394,6 +402,7 @@ M.on_attach = function(_, bufnr)
     buffer = bufnr,
   })
 
+  -- Format the current buffer
   vim.keymap.set("n", "Q", function()
     local conform = require("conform")
 
