@@ -3,6 +3,7 @@ return {
 
   config = function()
     require("gitsigns").setup({
+      linehl = true,
       signs = {
         add = { text = "┃" },
         change = { text = "┃" },
@@ -23,11 +24,20 @@ return {
 
     local gitsigns = require("gitsigns")
 
-    local keymap = vim.keymap.set
+    vim.keymap.set("n", "<leader>xd", gitsigns.preview_hunk, {
+      desc = "Git diff under cursor",
+    })
 
+    vim.api.nvim_set_hl(0, "GitSignsAddLn", {
+      bg = "#142019",
+    })
 
-    keymap("n", "<leader>ggd", gitsigns.preview_hunk, {
-        desc = "Git diff under cursor",
+    vim.api.nvim_set_hl(0, "GitSignsChangeLn", {
+      bg = "#272316",
+    })
+
+    vim.api.nvim_set_hl(0, "GitSignsDeleteLn", {
+      bg = "#281818",
     })
   end,
 }
