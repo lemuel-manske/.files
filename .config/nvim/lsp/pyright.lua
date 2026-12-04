@@ -8,14 +8,16 @@ return {
     "python",
   },
 
-  root_markers = {
-    ".git",
-    "pyproject.toml",
-    "requirements.txt",
-    "uv.lock",
-  },
+  root_dir = function(bufnr, on_dir)
+    local root = vim.fs.root(bufnr, {
+      "pyrightconfig.json",
+      "pyproject.toml",
+      "uv.lock",
+      "requirements.txt",
+    })
 
-  single_file_support = true,
+    on_dir(root or vim.fs.root(bufnr, ".git"))
+  end,
 
   settings = {
     python = {
@@ -27,18 +29,21 @@ return {
     },
   },
 
-  on_new_config = function(new_config, new_root_dir)
-    local venv_python = new_root_dir .. "/.venv/bin/python"
+  before_init = function(_, config)
+    local root = config.root_dir
+
+    if not root then
+      return
+    end
+
+    local venv_python = root .. "/.venv/bin/python"
 
     if vim.fn.executable(venv_python) == 1 then
-      new_config.settings.python.pythonPath = venv_python
+      config.settings.python.pythonPath = venv_python
+    elseif vim.env.VIRTUAL_ENV then
+      config.settings.python.pythonPath = vim.env.VIRTUAL_ENV .. "/bin/python"
     else
-      local python = vim.fn.exepath("python")
-      if python == "" then
-        python = vim.fn.exepath("python3")
-      end
-
-      new_config.settings.python.pythonPath = python
+      config.settings.python.pythonPath = vim.fn.exepath("python3")
     end
   end,
 }
