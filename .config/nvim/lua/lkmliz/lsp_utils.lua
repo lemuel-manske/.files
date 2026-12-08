@@ -386,7 +386,19 @@ M.on_attach = function(_, bufnr)
 
   -- Rename symbol under cursor
   vim.keymap.set("n", "<leader>rn", function()
-    local rename_opts = {}
+    local rename_opts = { bufnr = bufnr }
+    local basedpyright = vim.lsp.get_clients({
+      bufnr = bufnr,
+      name = "basedpyright",
+      method = "textDocument/rename",
+    })[1]
+
+    if basedpyright then
+      rename_opts.name = basedpyright.name
+      vim.lsp.buf.rename(nil, rename_opts)
+      return
+    end
+
     local rope = vim.lsp.get_clients({
       bufnr = bufnr,
       name = "rope",
@@ -404,16 +416,6 @@ M.on_attach = function(_, bufnr)
           return
         end
       end
-    end
-
-    local ui_input = vim.ui.input
-
-    vim.ui.input = function(input_opts, on_confirm)
-      if input_opts.prompt == "New name: " then
-        input_opts.default = ""
-      end
-      ui_input(input_opts, on_confirm)
-      vim.ui.input = ui_input
     end
 
     vim.lsp.buf.rename(nil, rename_opts)
