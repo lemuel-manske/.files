@@ -30,7 +30,7 @@ return {
       context_window = 4096,
 
       throttle = 1000,
-      debounce = 280,
+      debounce = 200,
 
       enable_predicates = {
         function()
