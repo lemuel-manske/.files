@@ -1,7 +1,11 @@
 {{{language}}}
 {{{tab}}}
 {{{developer_context}}}
-<contextBeforeCursor>
-{{{context_before_cursor}}}<cursorPosition>
+Return only the missing text to insert at <cursorPosition>.
+Never repeat text already before the cursor or rewrite the current line.
+For example, after `max_depth_updates: int = `, return only the constant name.
+
 <contextAfterCursor>
 {{{context_after_cursor}}}
+<contextBeforeCursor>
+{{{context_before_cursor}}}<cursorPosition>
