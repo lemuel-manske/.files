@@ -75,13 +75,25 @@ return {
       builtin.find_files({ cwd = vim.fn.expand('%:h:p') })
     end
 
+    local function save_modified_buffers()
+      vim.cmd("silent! wall")
+    end
+
     local function grep_in_curr_dir()
+      save_modified_buffers()
+
       builtin.live_grep({ cwd = vim.fn.expand('%:h:p') })
+    end
+
+    local function grep_in_project()
+      save_modified_buffers()
+
+      builtin.live_grep()
     end
 
     keymap("n", "<leader>sf", find_in_curr_dir, { desc = "Find files in current directory" })
     keymap("n", "<leader>sF", builtin.find_files, { desc = "Find files" })
     keymap("n", "<leader>sg", grep_in_curr_dir, { desc = "Live grep in current directory" })
-    keymap("n", "<leader>sG", builtin.live_grep, { desc = "Live grep on project" })
+    keymap("n", "<leader>sG", grep_in_project, { desc = "Live grep on project" })
   end,
 }
